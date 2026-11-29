@@ -1,0 +1,15 @@
+{
+  "name": "Računi",
+  "short_name": "Računi",
+  "description": "Slikanje računa i spremanje u OneDrive mapu",
+  "lang": "hr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f6f8",
+  "theme_color": "#0b5cab",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

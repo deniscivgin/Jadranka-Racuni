@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b5cab">
+<title>Računi</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Računi</h1>
+  <div id="account" hidden>
+    <span id="accountName"></span>
+    <button id="logoutBtn" class="link" type="button">Odjava</button>
+  </div>
+</header>
+
+<main>
+  <section id="setupView" class="card" hidden>
+    <h2>Aplikacija nije podešena</h2>
+    <p>U datoteku <code>config.js</code> treba upisati <code>clientId</code> i <code>tenantId</code>
+       iz Microsoft Entra portala. Upute su u <code>README.md</code>.</p>
+  </section>
+
+  <section id="loginView" class="card" hidden>
+    <p>Prijavite se poslovnim Microsoft računom da bi se računi spremali u OneDrive.</p>
+    <button id="loginBtn" class="primary" type="button">Prijava</button>
+  </section>
+
+  <section id="captureView" hidden>
+    <label class="field">
+      <span>Opis (nije obavezno)</span>
+      <input id="note" type="text" maxlength="60" placeholder="npr. Konzum, gorivo…" autocomplete="off">
+    </label>
+
+    <label class="primary big">
+      Slikaj račun
+      <input id="camera" type="file" accept="image/*" capture="environment" hidden>
+    </label>
+    <label class="secondary">
+      Odaberi iz galerije
+      <input id="gallery" type="file" accept="image/*" multiple hidden>
+    </label>
+
+    <p class="hint">Sprema se u: <strong id="folderLabel"></strong></p>
+    <ul id="list" aria-live="polite"></ul>
+  </section>
+
+  <p id="error" class="error" role="alert" hidden></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@3.30.0/lib/msal-browser.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
